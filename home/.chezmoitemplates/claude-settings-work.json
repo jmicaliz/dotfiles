@@ -41,19 +41,6 @@
           }
         ]
       }
-    ],
-    "SessionStart": [
-      {
-        "matcher": "startup|clear|compact|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/linear-branch-context.py\"",
-            "statusMessage": "Resolving Linear issue from branch",
-            "timeout": 15
-          }
-        ]
-      }
     ]
   },
   "permissions": {

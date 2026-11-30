@@ -1,0 +1,9 @@
+{{- $installed := joinPath .chezmoi.homeDir ".claude/plugins/installed_plugins.json" -}}
+{{- if stat $installed -}}
+{{- $entries := dig "plugins" .claudeSharedPlugin list (include $installed | fromJson) -}}
+{{- if kindIs "slice" $entries -}}
+{{- range $entries -}}
+{{- if and (kindIs "map" .) (eq (get . "scope") "user") }}{{ get . "installPath" }}{{ break }}{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}

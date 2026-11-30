@@ -1,6 +1,6 @@
 ---
 name: python-conventions
-description: Default conventions for Python projects: uv for environments/packaging, pyproject.toml (no requirements.txt), Makefile targets for tasks, Ruff, mypy, pytest, Click, loguru. Use when working in any Python project (presence of pyproject.toml or .py files) or when setting up a new Python project, unless the repo specifies otherwise.
+description: "Default conventions for Python projects: uv for environments/packaging, pyproject.toml (no requirements.txt), Makefile targets for tasks, Ruff, mypy, pytest, Click, loguru. Use when working in any Python project (presence of pyproject.toml or .py files) or when setting up a new Python project, unless the repo specifies otherwise."
 ---
 
 # Python project conventions
