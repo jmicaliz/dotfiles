@@ -25,8 +25,8 @@ The ticket ID is the lowercase Linear issue identifier, e.g. `engn-142-databrick
 
 1. **Identify the ticket.** If the user already gave a ticket ID or it's clear from conversation context, use it. Otherwise ask which ticket this worktree is for; don't guess or invent one, and don't fall back to a non-ticket name silently. If they don't have one yet, offer to create it in Linear with the `linear-create-ticket` skill.
 
-2. **Get the ticket title.** Look it up with `mcp__linear__get_issue`, ignoring case in the ID (`ENGN-142` and `engn-142` from a branch name are the same issue). If Linear has no such issue, treat it as no ticket and ask.
-   - If the user describes the ticket instead of giving an ID, search with `mcp__linear__list_issues` and `query`. Confirm the match before using it.
+2. **Get the ticket title.** Look it up with Linear's `get_issue`, ignoring case in the ID (`ENGN-142` and `engn-142` from a branch name are the same issue). If Linear has no such issue, treat it as no ticket and ask.
+   - If the user describes the ticket instead of giving an ID, search with Linear's `list_issues` and `query`. Confirm the match before using it.
    - If the user already stated the title in conversation, you can skip the lookup.
 
 3. **Build the slug** from the ticket title per the convention above. Prefer clarity over completeness.

@@ -1,4 +1,5 @@
 ---
+name: self-review
 description: Self-review the branch before human review. Two capped Claude passes, open the PR, then at most two rounds of Copilot fixes. Never adds ready-for-review.
 disable-model-invocation: true
 ---
@@ -7,7 +8,7 @@ Follow this exact workflow. The limits are the point: never add a review pass, r
 
 **The bar.** A finding is must-fix only if it is in code this branch changed and is either a correctness or data-safety bug (wrong results, a crash, lost or corrupted data, a security hole, or exposed PHI or secrets) or duplication the branch adds that breaks the reuse rules in the loaded `CLAUDE.md` or `AGENTS.md` files (such as a value or logic copied from existing code, a test whose only job is keeping two copies in sync, or a function, macro, or model that differs from an existing one by one detail). A sync check those rules allow is not duplication, and with no reuse rules loaded, duplication is not must-fix. Confirm it against the code before accepting it. Fix duplication in this branch by reusing or parameterizing the existing code, even when that means moving it or updating an existing caller. If the fix needs a refactor that touches unrelated callers, leave it and list it in the report as a separate PR to merge before this one. Dismiss everything else (style, naming, other refactors, speculative issues with no concrete failing case) with a one-line reason. Pre-existing bugs and duplication are dismissed too, but listed in the report as follow-up candidates. Copilot's `blocking:` or `nit:` prefix is a hint, not the decision.
 
-1. **Preflight.** Stop if `git branch --show-current` is `main`, `master`, or `develop`, or if `git status --porcelain` is not empty (commit with the `push` command first). Then `git fetch origin`.
+1. **Preflight.** Stop if `git branch --show-current` is `main`, `master`, or `develop`, or if `git status --porcelain` is not empty (commit with the `push` skill first). Then `git fetch origin`.
 2. **Base branch.** `hotfix-*` and `release-*` use `main`; everything else uses `develop` if `git rev-parse --verify --quiet origin/develop` succeeds, else `main`.
 3. **Existing PR.** `gh pr view --json number,state,isDraft`. No open PR: go to step 4. Open draft: go to step 4, and in step 8 run `gh pr ready <n>` instead of `create-pr`. Open and ready: push if the branch is ahead of its remote, then go to step 9.
 4. **Local checks.** Run what the repo's `CLAUDE.md` or `CONTRIBUTING.md` requires before a PR, such as `make check` in each touched project. Fix failures (on this first run, commit the fixes before continuing; when a later step re-runs this, that step's commit includes them); if you can't, stop and report. If nothing is documented, say so and continue.

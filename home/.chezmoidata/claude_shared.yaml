@@ -1,4 +1,5 @@
-# Claude files that pfe installs on work machines. Work skips these and warns on drift; `make sync-work` copies them here for personal machines.
+# Claude files the pfe-practices plugin installs on work machines. Work skips these and warns on drift; `make sync-work` copies them here for personal machines.
+claudeSharedPlugin: pfe-practices@pfe
 claudeShared:
   - skills/self-review
   - skills/adr
