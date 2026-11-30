@@ -173,6 +173,9 @@ fi
 
 # keeper-commander passes standard base64 to urlsafe_b64decode, which warns on Python 3.15+.
 export PYTHONWARNINGS="ignore::FutureWarning:keepercommander.utils"
+
+# Claude Code clones GitHub plugins over SSH when an SSH key works, and this machine's key is a personal account.
+export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1
 {{- end }}
 
 # SDKMAN!
