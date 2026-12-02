@@ -11,6 +11,10 @@
 Formatting and lint autofix run automatically on save via a PostToolUse hook, so don't run ruff format, make format, or make check just to tidy an edit. If the hook reports it reformatted a file, re-read it before editing again.
 {{- end }}
 
+## Plans
+
+When starting a ticket or any change beyond a trivial fix, use the `write-plan` skill to write a plan to `~/scratch/plan_<branch>.md`, and wait for my approval before editing code. Skip it when I say so, and for one-line fixes, questions, and read-only investigation. If I approve a plan in plan mode, save it there with the skill instead of writing a second one.
+
 ## Code comments
 
 Default to **zero** comments. Naming carries the meaning; a comment is an admission the code failed to.
