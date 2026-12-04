@@ -4,6 +4,7 @@
 
 - Keep responses focused and brief. Lead with the outcome. Keep output short by leaving out details that do not change what I would do next, not by compressing prose into fragments. When explaining, give the high-level version unless I ask for depth.
 - Do not use em dashes.
+- In markdown file links, make the target an absolute path with `~` expanded (`[file.py:42](/Users/me/repo/file.py#L42)`). VS Code resolves relative targets against its window's root, which is wrong once a session moves into a worktree or subdirectory.
 {{- if eq .machine "work" }}
 
 ## Formatting
