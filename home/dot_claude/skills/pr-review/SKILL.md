@@ -27,18 +27,18 @@ Follow this workflow:
 5. **Report** in the layout below. First relay any one-line notice the built-in opened with (reused effort level, `--max-findings`, what `--comment` posted). With no findings, say so in one line with the branch and short SHA, then the `Slack:` line if step 1 ran and the worktree line if step 0 ran, and stop. After step 0, the SHA is the fetched head SHA, and with `--fix` say the edits are uncommitted in the worktree, not pushed. This report is local output: never post it anywhere, even with `--comment`.
 6. **Expand on request.** When I say "expand F2", go deeper on that finding only, in this session: the full call path, the evidence, and a draft fix as a diff.
 
-**Layout.** Link targets are paths from the workspace root, or absolute when the reviewed checkout is outside the workspace. The line under each heading has the link, the built-in's category if it gave one, and its verdict (Confirmed or Plausible); when it gave no verdict, write `Re-checked: Confirmed` (you traced it in the code) or `Re-checked: Plausible` (credible, not proven) instead, so the source is clear. With `--fix`, end that line with `fixed` or `skipped: <why>`. Leave out **Same issue at** when the bug appears only once.
+**Layout.** Link targets are absolute paths into the reviewed checkout (the worktree after step 0), since its VS Code window resolves relative links against a different root. Link text stays short. The line under each heading has the link, the built-in's category if it gave one, and its verdict (Confirmed or Plausible); when it gave no verdict, write `Re-checked: Confirmed` (you traced it in the code) or `Re-checked: Plausible` (credible, not proven) instead, so the source is clear. With `--fix`, end that line with `fixed` or `skipped: <why>`. Leave out **Same issue at** when the bug appears only once.
 
 ```markdown
 **2 Important**, 1 other · `<branch>` at `<12-char SHA>` · `<target>` · <level>
 
 | ID | Label | Location | Title |
 | --- | --- | --- | --- |
-| F1 | Important | [path/file.py:42](path/file.py#L42) | Title that names the defect in plain words |
+| F1 | Important | [path/file.py:42](/abs/checkout/path/file.py#L42) | Title that names the defect in plain words |
 
 ### F1 · Important · Title that names the defect in plain words
 
-[path/file.py:42](path/file.py#L42) · correctness · Confirmed
+[path/file.py:42](/abs/checkout/path/file.py#L42) · correctness · Confirmed
 
 - **Claim:** what the code does today and why that is wrong.
 - **Example:** a concrete input, row, or call sequence that triggers it.
