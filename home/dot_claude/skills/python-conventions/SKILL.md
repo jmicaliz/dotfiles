@@ -50,6 +50,13 @@ than replacing it; the notes below are the defaults for new projects.
 
 - Click for CLIs, loguru for logging.
 
+## Naming and imports
+
+- Constants are plain `UPPER_CASE`. No leading underscore, even when the constant is internal to its module.
+- A leading underscore means "used only in this module." If another module or a test imports it, drop the underscore.
+- Import a module one way: either `from pkg import mod` and call `mod.name`, or `from pkg.mod import name`. Never both for the same module.
+- After moving or splitting code, reread the new files for leftovers the move created: empty `if TYPE_CHECKING:` blocks, orphaned section banners, unused imports.
+
 ## Before considering a change done
 
 - Run `make check` (format + typecheck + test) and ensure it passes.
