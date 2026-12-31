@@ -41,6 +41,8 @@ make status                 # files that differ and scripts that would run
 make dry-run                # what apply would do, without doing it
 make edit FILE=~/.zshrc     # edit the source, then apply it
 make upgrade                # brew update + upgrade all packages
+make upgrade-os             # apt upgrade, macOS update list, or SteamOS Flatpaks
+make update-all             # bootstrap + upgrade-os
 make check                  # dotfiles-guard + Markdown lint
 ```
 
