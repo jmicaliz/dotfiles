@@ -9,7 +9,7 @@ GUARD := home/dot_local/bin/executable_dotfiles-guard
 export PYTHONWARNINGS := ignore::FutureWarning:keepercommander.utils
 
 .DEFAULT_GOAL := help
-.PHONY: help bootstrap apply dry-run diff status verify update upgrade add re-add edit managed unmanaged data doctor reset-once reset-onchange guard lint lint-fix check sync-work
+.PHONY: help bootstrap apply dry-run diff status verify update upgrade upgrade-os update-all addre-add edit managed unmanaged data doctor reset-once reset-onchange guard lint lint-fix check sync-work
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -39,6 +39,22 @@ upgrade: ## Update Homebrew and upgrade all installed packages (bootstrap does t
 	brew update
 	brew upgrade
 	brew cleanup
+
+upgrade-os: ## Upgrade apt packages, list macOS updates, or update SteamOS user Flatpaks
+	@if [ "$$(uname)" = Darwin ]; then \
+		softwareupdate --list; \
+	elif command -v apt >/dev/null; then \
+		sudo apt update && sudo apt upgrade || exit 1; \
+		if [ -f /var/run/reboot-required ]; then echo "Reboot required to finish the upgrade."; fi; \
+	elif command -v flatpak >/dev/null; then \
+		flatpak update --user; \
+	else \
+		echo "upgrade-os: no supported package manager found" >&2; exit 1; \
+	fi
+
+update-all: ## Update everything: bootstrap (dotfiles + Homebrew), then upgrade-os
+	$(MAKE) bootstrap
+	$(MAKE) upgrade-os
 
 add: ## Start managing a live file: make add FILE=~/.foo
 	@test -n "$(FILE)" || { echo "usage: make add FILE=<path>"; exit 1; }
